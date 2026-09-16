@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ChefHat, Sparkles } from 'lucide-react';
 import { useTranslations } from '../i18n';
 import { API_BASE_URL } from '../config';
@@ -18,6 +18,15 @@ export const RecipeSuggestionCard: React.FC<RecipeSuggestionCardProps> = ({ prod
   const [loading, setLoading] = useState(false);
   const [suggestion, setSuggestion] = useState<RecipeSuggestion | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // Réinitialise la recette affichée dès que la liste de produits urgents
+  // change réellement (produit consommé/jeté, nouveau produit devenu urgent),
+  // sinon l'ancienne suggestion reste affichée pour des produits qui ne sont plus concernés.
+  const productNamesKey = productNames.join('|');
+  useEffect(() => {
+    setSuggestion(null);
+    setError(null);
+  }, [productNamesKey]);
 
   if (productNames.length === 0) return null;
 
