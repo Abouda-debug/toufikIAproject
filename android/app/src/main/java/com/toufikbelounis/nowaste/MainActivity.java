@@ -1,4 +1,4 @@
-package com.nowaste.app;
+package com.toufikbelounis.nowaste;
 
 import com.getcapacitor.BridgeActivity;
 

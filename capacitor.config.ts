@@ -4,7 +4,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 // Doit rester STABLE une fois publié sur le Play Store (impossible à changer après coup).
 // Remplace "com.nowaste.app" par ton propre identifiant si tu as un nom de domaine/marque dédié.
 const config: CapacitorConfig = {
-  appId: 'com.nowaste.app',
+  appId: 'com.toufikbelounis.nowaste',
   appName: 'nowaste',
   webDir: 'dist',
   plugins: {
