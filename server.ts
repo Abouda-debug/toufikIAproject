@@ -20,8 +20,114 @@ app.use(
   })
 );
 
-// Middleware for parsing JSON with ample capacity for camera image payloads
-app.use(express.json({ limit: "25mb" }));
+// ---------------------------------------------------------------------------
+// Protection anti-abus de l'API (étape 0) : taille des requêtes, limite par IP,
+// plafond global quotidien. Compteurs en mémoire : remis à zéro au redémarrage.
+// LIMITS_MODE=observe : rien n'est bloqué, on journalise seulement (vérification).
+// ---------------------------------------------------------------------------
+
+// Caddy (même réseau Docker privé nowaste_net) est le seul à pouvoir joindre ce
+// conteneur ; il remplace X-Forwarded-For par la vraie IP du client. On ne fait
+// confiance qu'aux adresses privées (loopback + 10/8, 172.16/12, 192.168/16).
+app.set("trust proxy", "loopback, uniquelocal");
+
+const LIMITS_MODE = process.env.LIMITS_MODE === "observe" ? "observe" : "enforce";
+const envInt = (name: string, fallback: number) => {
+  const v = parseInt(process.env[name] || "", 10);
+  return Number.isFinite(v) && v > 0 ? v : fallback;
+};
+const FIFTEEN_MIN = 15 * 60 * 1000;
+const ONE_DAY = 24 * 60 * 60 * 1000;
+
+type Bucket = { count: number; resetAt: number };
+const buckets = new Map<string, Bucket>();
+const globalDay: Record<string, { day: string; count: number }> = {};
+
+function hit(key: string, windowMs: number, now: number): Bucket {
+  let b = buckets.get(key);
+  if (!b || b.resetAt <= now) {
+    b = { count: 0, resetAt: now + windowMs };
+    buckets.set(key, b);
+  }
+  return b;
+}
+
+// Nettoyage des compteurs expirés (et garde-fou mémoire)
+setInterval(() => {
+  const now = Date.now();
+  for (const [k, b] of buckets) if (b.resetAt <= now) buckets.delete(k);
+  if (buckets.size > 100_000) buckets.clear();
+}, 10 * 60 * 1000).unref();
+
+function maskIp(ip: string): string {
+  if (ip.includes(".")) return ip.split(".").slice(0, 3).join(".") + ".x";
+  return ip.split(":").slice(0, 3).join(":") + ":…";
+}
+
+function rateLimit(route: "scan" | "recipe", perIp15: number, perIpDay: number, globalMax: number) {
+  return (req: express.Request, res: express.Response, next: express.NextFunction) => {
+    const now = Date.now();
+    const ip = req.ip || "inconnue";
+    const today = new Date(now).toISOString().slice(0, 10);
+    if (!globalDay[route] || globalDay[route].day !== today) globalDay[route] = { day: today, count: 0 };
+
+    const b15 = hit(`${route}:15:${ip}`, FIFTEEN_MIN, now);
+    const bDay = hit(`${route}:day:${ip}`, ONE_DAY, now);
+    const g = globalDay[route];
+
+    let reason: string | null = null;
+    let retryAfterMs = 0;
+    if (g.count >= globalMax) {
+      reason = "plafond-global";
+      retryAfterMs = Date.parse(today + "T00:00:00Z") + ONE_DAY - now;
+    } else if (bDay.count >= perIpDay) {
+      reason = "ip-jour";
+      retryAfterMs = bDay.resetAt - now;
+    } else if (b15.count >= perIp15) {
+      reason = "ip-15min";
+      retryAfterMs = b15.resetAt - now;
+    }
+
+    if (LIMITS_MODE === "observe") {
+      console.log(
+        `[limites:observe] ${route} ip=${ip} xff=${req.headers["x-forwarded-for"] || "-"} ` +
+          `taille=${req.headers["content-length"] || "?"}o ip15=${b15.count}/${perIp15} ipJour=${bDay.count}/${perIpDay} ` +
+          `global=${g.count}/${globalMax}${reason ? " AURAIT-BLOQUÉ=" + reason : ""}`
+      );
+    } else if (reason) {
+      console.warn(`[limites] ${route} refusé (${reason}) ip=${maskIp(ip)}`);
+      res.setHeader("Retry-After", String(Math.max(1, Math.ceil(retryAfterMs / 1000))));
+      return res.status(429).json({
+        success: false,
+        error:
+          reason === "plafond-global"
+            ? "Service d'analyse saturé pour aujourd'hui. Saisissez la date manuellement. / Analysis service busy today, please enter the date manually."
+            : "Trop de demandes depuis votre réseau. Réessayez plus tard ou saisissez la date manuellement. / Too many requests from your network, try again later or enter the date manually.",
+      });
+    }
+
+    // Seules les requêtes acceptées sont comptées
+    b15.count += 1;
+    bDay.count += 1;
+    g.count += 1;
+    next();
+  };
+}
+
+// Taille maximale des requêtes. 25 Mo auparavant.
+// Scan : l'appli Android publiée envoie la photo native en pleine résolution
+// (CapacitorCamera.getPhoto sans largeur max), d'où une limite plus large que 2 Mo.
+const SCAN_MAX_BODY = process.env.SCAN_MAX_BODY || "8mb";
+const RECIPE_MAX_BODY = "50kb";
+
+const scanGuard = [
+  rateLimit("scan", envInt("SCAN_PER_IP_15MIN", 40), envInt("SCAN_PER_IP_DAY", 200), envInt("SCAN_GLOBAL_DAY", 500)),
+  express.json({ limit: SCAN_MAX_BODY }),
+];
+const recipeGuard = [
+  rateLimit("recipe", envInt("RECIPE_PER_IP_15MIN", 15), envInt("RECIPE_PER_IP_DAY", 60), envInt("RECIPE_GLOBAL_DAY", 200)),
+  express.json({ limit: RECIPE_MAX_BODY }),
+];
 
 // Lazy Gemini client helper
 let aiClient: GoogleGenAI | null = null;
@@ -54,7 +160,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 // Endpoint: Extraction de date de péremption et informations produit via Gemini Vision
-app.post("/api/scan-product", async (req, res) => {
+app.post("/api/scan-product", ...scanGuard, async (req: express.Request, res: express.Response) => {
   try {
     const { imageBase64, mimeType = "image/jpeg" } = req.body;
 
@@ -214,7 +320,7 @@ Reponds UNIQUEMENT en JSON, format exact :
 });
 
 // Endpoint: Suggestion de recette à partir des produits qui périment bientôt
-app.post("/api/suggest-recipe", async (req, res) => {
+app.post("/api/suggest-recipe", ...recipeGuard, async (req: express.Request, res: express.Response) => {
   try {
     const { productNames, lang = "fr" } = req.body;
 
@@ -301,6 +407,22 @@ app.post("/api/suggest-recipe", async (req, res) => {
       error: error.message || "Erreur de communication avec le service Gemini.",
     });
   }
+});
+
+// Erreurs de lecture du corps (trop volumineux, JSON invalide) : réponse JSON
+// lisible par l'appli au lieu de la page HTML d'erreur par défaut d'Express.
+app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
+  if (err?.type === "entity.too.large") {
+    console.warn(`[limites] ${req.path} refusé : corps trop volumineux (${err.length ?? "?"} octets)`);
+    return res.status(413).json({
+      success: false,
+      error: "Requête trop volumineuse (photo trop lourde). / Request too large (photo too big).",
+    });
+  }
+  if (err?.type === "entity.parse.failed") {
+    return res.status(400).json({ success: false, error: "Requête invalide. / Invalid request." });
+  }
+  return next(err);
 });
 
 async function startServer() {
