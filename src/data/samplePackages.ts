@@ -119,14 +119,14 @@ export const SAMPLE_PACKAGES: SamplePackaging[] = [
     ),
   },
   {
-    id: 'sample-jambon',
-    name: 'Jambon cuit supérieur',
+    id: 'sample-poulet',
+    name: 'Escalopes de poulet',
     category: 'viande_poisson',
     targetDate: dateJ3.dateStr,
     dateText: `DLC : ${dateJ3.textFormatted}`,
     base64DataUrl: createPackagingDataUrl(
-      'Jambon Cuit Supérieur -25% Sel',
-      'Herta',
+      'Escalopes de Poulet Fermier',
+      'Le Gaulois',
       `DLC : ${dateJ3.textFormatted}`,
       ['#e11d48', '#9f1239']
     ),

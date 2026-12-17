@@ -22,12 +22,12 @@ export const INITIAL_PRODUCTS: ProductItem[] = [
   },
   {
     id: 'prod-2',
-    name: 'Jambon supérieur sans nitrite',
+    name: 'Escalopes de poulet',
     expirationDate: getRelativeDateISO(2), // Dans 2 jours -> Rouge
     dateType: 'DLC',
     category: 'viande_poisson',
     storageLocation: 'frigo',
-    brand: 'Fleury Michon',
+    brand: 'Le Gaulois',
     quantity: 1,
     confidence: 0.94,
     rawDateText: `DLC ${getRelativeDateISO(2)}`,
