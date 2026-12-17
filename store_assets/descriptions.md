@@ -3,84 +3,89 @@
 ## Catégorie recommandée
 **Alimentation et boissons** (Food & Drink)
 
+## Choix des mots-clés (2026-11-09)
+Mot-clé principal : **date de péremption** / **expiry date**, plutôt que « gaspillage » / « food waste ».
+- Saisie automatique Play Store : « date de » → « date de peremption » en 1re suggestion ; « zéro gaspi » → aucune suggestion.
+- « anti gaspi » / « food waste » sont dominés par des places de marché (Too Good To Go 50 M+, Phenix, Geev, Olio) : autre intention de recherche.
+- « date de péremption » / « expiration date tracker » : applis de suivi comme nowaste, BEEP (500 k+) puis concurrents à 50 k et moins.
+« Gaspillage » reste présent dans les descriptions.
+
 ---
 
-## FRANÇAIS
+## FRANÇAIS (fr-FR)
 
-### Titre
-nowaste — Anti-gaspillage alimentaire
+### Titre (27/30)
+nowaste: Date de péremption
 
-### Description courte (max 80 caractères)
-Scannez vos aliments, l'IA repère la date de péremption. Zéro gaspillage.
-
-(75 caractères)
+### Description courte (76/80)
+L'IA lit la date de péremption sur l'emballage et vous rappelle. Anti-gaspi.
 
 ### Description complète
 
-🌱 nowaste — l'appli anti-gaspillage qui fait le travail à votre place
+Ne laissez plus aucun aliment dépasser sa date de péremption. nowaste lit la date pour vous, vous prévient avant qu'il soit trop tard et vous aide à réduire le gaspillage alimentaire.
 
-Combien de fois avez-vous retrouvé un yaourt périmé au fond du frigo ? nowaste règle ce problème en une photo.
+📸 LA DATE DE PÉREMPTION LUE EN UNE PHOTO
+Prenez l'emballage en photo : l'intelligence artificielle (Gemini) reconnaît le produit et lit sa date limite (DLC, DDM ou DLUO). Rien à taper. Vous pouvez aussi ajouter un produit à la main.
 
-📸 SCANNEZ, C'EST TOUT
-Prenez en photo l'emballage d'un produit. L'intelligence artificielle (Gemini) lit automatiquement le nom du produit et sa date de péremption — vous n'avez rien à taper.
+🔔 UN RAPPEL AVANT LA DLC
+Choisissez quand être prévenu : 1, 3, 5 ou 7 jours avant la date de péremption. Une notification arrive au bon moment, même sans connexion.
 
-🔔 DES RAPPELS QUI VOUS PARLENT
-Choisissez votre délai de rappel (1, 3, 5 ou 7 jours avant péremption) et laissez l'app vous prévenir au bon moment.
+🧊 FRIGO, CONGÉLATEUR, PLACARD
+Classez chaque produit selon son rangement. La liste est triée par date limite, avec un code couleur : rouge pour ce qui périme dans 2 jours, orange pour la semaine, vert pour le reste.
 
-🍳 UNE IDÉE DE RECETTE EN UN CLIC
-Des produits qui périment bientôt ? nowaste vous suggère une recette rapide pour les utiliser avant qu'il ne soit trop tard.
+🍳 UNE RECETTE AVEC CE QUI VA PÉRIMER
+Des produits proches de leur date ? nowaste propose une recette simple pour les cuisiner à temps.
 
 🛒 LISTE DE COURSES AUTOMATIQUE
-Un produit consommé ou jeté ? Il est automatiquement ajouté à votre liste de courses.
+Un produit consommé ou jeté s'ajoute tout seul à votre liste de courses.
 
-📊 SUIVEZ VOTRE IMPACT
-Articles sauvés, argent économisé : visualisez concrètement l'effet de vos efforts anti-gaspillage.
+📊 VOTRE BILAN ANTI-GASPILLAGE
+Produits sauvés, argent économisé, taux de réussite : suivez l'effet concret de vos efforts contre le gaspillage alimentaire.
 
-🔒 VOS DONNÉES RESTENT CHEZ VOUS
-Aucun compte à créer. Toutes vos données (produits, préférences, liste de courses) restent stockées uniquement sur votre téléphone.
+🔒 VOS DONNÉES RESTENT SUR VOTRE TÉLÉPHONE
+Aucun compte à créer. Vos produits, vos réglages et votre liste de courses restent stockés uniquement sur votre appareil.
 
-💳 ACHAT UNIQUE, SANS SURPRISE
-Pas d'abonnement, pas de publicité, pas d'achat intégré. Vous payez une fois, vous gardez toutes les fonctionnalités pour toujours.
+💳 ACHAT UNIQUE
+Pas d'abonnement, pas de publicité, pas d'achat intégré. Vous payez une fois, toutes les fonctions sont incluses.
 
-Rejoignez le mouvement anti-gaspillage alimentaire, un scan à la fois. 🌍
+Gérez vos dates de péremption sans effort et jetez moins. 🌱
 
 ---
 
-## ENGLISH
+## ENGLISH (en-US)
 
-### Title
-nowaste — Food Waste Tracker
+### Title (28/30)
+nowaste: Expiry Date Tracker
 
-### Short description (max 80 characters)
-Scan your food, AI spots the expiry date. Zero waste, zero hassle.
-
-(67 characters)
+### Short description (75/80)
+AI scans the expiry date on food & reminds you before it expires. No waste.
 
 ### Full description
 
-🌱 nowaste — the anti-waste app that does the work for you
+Never let food pass its expiry date again. nowaste reads the date for you, reminds you before it's too late, and helps you cut food waste.
 
-How many times have you found an expired yogurt at the back of the fridge? nowaste fixes that with one photo.
+📸 READ THE EXPIRY DATE WITH ONE PHOTO
+Snap the packaging: AI (Gemini) recognizes the product and reads its expiration date ("use by" or "best before"). Nothing to type. You can also add items manually.
 
-📸 JUST SCAN
-Take a photo of a product's packaging. AI (Gemini) automatically reads the product name and expiry date — nothing to type.
+🔔 A REMINDER BEFORE IT EXPIRES
+Choose when to be notified: 1, 3, 5, or 7 days before the expiration date. Reminders arrive on time, even offline.
 
-🔔 REMINDERS THAT ACTUALLY HELP
-Choose your reminder delay (1, 3, 5, or 7 days before expiry) and let the app notify you at the right time.
+🧊 FRIDGE, FREEZER, PANTRY
+Sort every item by where you store it. Your list is ordered by expiry date and color-coded: red for food expiring within 2 days, orange for this week, green for the rest.
 
-🍳 A RECIPE IDEA IN ONE TAP
-Got products expiring soon? nowaste suggests a quick recipe to use them up before it's too late.
+🍳 A RECIPE FOR WHAT'S ABOUT TO EXPIRE
+Items close to their date? nowaste suggests a simple recipe to use them up in time.
 
 🛒 AUTOMATIC SHOPPING LIST
-Marked something as consumed or discarded? It's automatically added to your shopping list.
+Mark an item as eaten or thrown away and it's added to your shopping list automatically.
 
-📊 TRACK YOUR IMPACT
-Items saved, money saved: see the concrete effect of your anti-waste efforts.
+📊 TRACK YOUR FOOD WASTE IMPACT
+Items saved, money saved, success rate: see the real effect of your efforts to reduce food waste.
 
-🔒 YOUR DATA STAYS WITH YOU
-No account needed. All your data (products, preferences, shopping list) stays stored only on your phone.
+🔒 YOUR DATA STAYS ON YOUR PHONE
+No account needed. Your items, settings, and shopping list are stored only on your device.
 
-💳 ONE-TIME PURCHASE, NO SURPRISES
-No subscription, no ads, no in-app purchases. Pay once, keep every feature forever.
+💳 ONE-TIME PURCHASE
+No subscription, no ads, no in-app purchases. Pay once and get every feature.
 
-Join the food-waste-fighting movement, one scan at a time. 🌍
+Track expiration dates effortlessly and waste less food. 🌱
